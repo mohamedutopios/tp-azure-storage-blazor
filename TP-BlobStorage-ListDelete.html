@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TP-BlobStorage-ListDelete.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="tp--azure-blob-storage--impl%C3%A9menter-list-et-delete">TP — Azure Blob Storage : Implémenter List et Delete</h1>
+<h2 id="contexte">Contexte</h2>
+<p>Vous travaillez sur une application <strong>Blazor Server (.NET 8)</strong> qui gère des images dans <strong>Azure Blob Storage</strong>. Le conteneur est <strong>privé</strong> et les images sont accessibles uniquement via des <strong>SAS Tokens</strong> temporaires (URLs signées avec expiration).</p>
+<p>Le service <code>BlobStorageService</code> est partiellement implémenté : la méthode <strong>Upload</strong> fonctionne déjà. Votre mission est de compléter les méthodes <strong>ListImagesAsync</strong> et <strong>DeleteImageAsync</strong>, puis de configurer la connexion Azure.</p>
+<hr>
+<h2 id="objectifs-p%C3%A9dagogiques">Objectifs pédagogiques</h2>
+<p>À la fin de ce TP, vous serez capable de :</p>
+<ul>
+<li>Provisionner un Storage Account et un conteneur Blob sur Azure</li>
+<li>Lister les blobs d'un conteneur Azure avec le SDK <code>Azure.Storage.Blobs</code></li>
+<li>Générer des URLs sécurisées (SAS Tokens) pour chaque blob</li>
+<li>Supprimer un blob avec gestion des erreurs</li>
+<li>Configurer la connexion à un Storage Account Azure</li>
+</ul>
+<hr>
+<h2 id="pr%C3%A9requis">Prérequis</h2>
+<ul>
+<li>.NET 8 SDK installé</li>
+<li>Azure CLI installé et connecté (<code>az login</code>)</li>
+<li>Le projet Blazor fourni avec l'upload fonctionnel</li>
+</ul>
+<hr>
+<h2 id="partie-0--provisionner-linfrastructure-azure">Partie 0 — Provisionner l'infrastructure Azure</h2>
+<p>Avant de coder, il faut créer les ressources Azure nécessaires.</p>
+<h3 id="exercice-01--d%C3%A9finir-les-variables">Exercice 0.1 — Définir les variables</h3>
+<p>Ouvrez un terminal et définissez les variables suivantes (personnalisez le nom du Storage Account) :</p>
+<pre class="hljs"><code><div>RESOURCE_GROUP=<span class="hljs-string">&quot;rg-blob-images&quot;</span>
+LOCATION=<span class="hljs-string">&quot;francecentral&quot;</span>
+STORAGE_ACCOUNT=<span class="hljs-string">&quot;stblobimages<span class="hljs-variable">$RANDOM</span>&quot;</span>
+CONTAINER_NAME=<span class="hljs-string">&quot;images&quot;</span>
+</div></code></pre>
+<blockquote>
+<p><strong>Note</strong> : Le nom du Storage Account doit être <strong>unique dans tout Azure</strong>, en <strong>minuscules</strong>, entre 3 et 24 caractères, sans tirets ni caractères spéciaux. La variable <code>$RANDOM</code> génère un suffixe aléatoire.</p>
+</blockquote>
+<h3 id="exercice-02--cr%C3%A9er-le-resource-group">Exercice 0.2 — Créer le Resource Group</h3>
+<pre class="hljs"><code><div>az group create \
+  --name <span class="hljs-variable">$RESOURCE_GROUP</span> \
+  --location <span class="hljs-variable">$LOCATION</span>
+</div></code></pre>
+<blockquote>
+<p><strong>Question</strong> : Qu'est-ce qu'un Resource Group dans Azure ? Pourquoi regroupe-t-on les ressources ?</p>
+</blockquote>
+<h3 id="exercice-03--cr%C3%A9er-le-storage-account">Exercice 0.3 — Créer le Storage Account</h3>
+<pre class="hljs"><code><div>az storage account create \
+  --name <span class="hljs-variable">$STORAGE_ACCOUNT</span> \
+  --resource-group <span class="hljs-variable">$RESOURCE_GROUP</span> \
+  --location <span class="hljs-variable">$LOCATION</span> \
+  --sku Standard_LRS \
+  --kind StorageV2 \
+  --access-tier Hot \
+  --min-tls-version TLS1_2 \
+  --allow-blob-public-access <span class="hljs-literal">false</span>
+</div></code></pre>
+<blockquote>
+<p><strong>Question</strong> : À quoi sert le paramètre <code>--allow-blob-public-access false</code> ? Quel est l'impact sur la sécurité ?</p>
+</blockquote>
+<h3 id="exercice-04--r%C3%A9cup%C3%A9rer-la-cl%C3%A9-dacc%C3%A8s">Exercice 0.4 — Récupérer la clé d'accès</h3>
+<pre class="hljs"><code><div>STORAGE_KEY=$(az storage account keys list \
+  --account-name <span class="hljs-variable">$STORAGE_ACCOUNT</span> \
+  --resource-group <span class="hljs-variable">$RESOURCE_GROUP</span> \
+  --query <span class="hljs-string">&quot;[0].value&quot;</span> \
+  --output tsv)
+</div></code></pre>
+<p>Vérifiez que la clé a bien été récupérée :</p>
+<pre class="hljs"><code><div><span class="hljs-built_in">echo</span> <span class="hljs-variable">$STORAGE_KEY</span>
+</div></code></pre>
+<h3 id="exercice-05--cr%C3%A9er-le-conteneur-blob-acc%C3%A8s-priv%C3%A9">Exercice 0.5 — Créer le conteneur Blob (accès privé)</h3>
+<pre class="hljs"><code><div>az storage container create \
+  --name <span class="hljs-variable">$CONTAINER_NAME</span> \
+  --account-name <span class="hljs-variable">$STORAGE_ACCOUNT</span> \
+  --account-key <span class="hljs-variable">$STORAGE_KEY</span> \
+  --public-access off
+</div></code></pre>
+<blockquote>
+<p><strong>Question</strong> : Quelle est la différence entre <code>--public-access off</code>, <code>--public-access blob</code> et <code>--public-access container</code> ?</p>
+</blockquote>
+<h3 id="exercice-06--r%C3%A9cup%C3%A9rer-la-connection-string">Exercice 0.6 — Récupérer la Connection String</h3>
+<pre class="hljs"><code><div>CONNECTION_STRING=$(az storage account show-connection-string \
+  --name <span class="hljs-variable">$STORAGE_ACCOUNT</span> \
+  --resource-group <span class="hljs-variable">$RESOURCE_GROUP</span> \
+  --query <span class="hljs-string">&quot;connectionString&quot;</span> \
+  --output tsv)
+
+<span class="hljs-built_in">echo</span> <span class="hljs-variable">$CONNECTION_STRING</span>
+</div></code></pre>
+<p><strong>Copiez cette valeur</strong>, vous en aurez besoin dans la partie suivante.</p>
+<h3 id="exercice-07--optionnel-activer-le-soft-delete">Exercice 0.7 — (Optionnel) Activer le soft-delete</h3>
+<pre class="hljs"><code><div>az storage blob service-properties delete-policy update \
+  --account-name <span class="hljs-variable">$STORAGE_ACCOUNT</span> \
+  --account-key <span class="hljs-variable">$STORAGE_KEY</span> \
+  --<span class="hljs-built_in">enable</span> <span class="hljs-literal">true</span> \
+  --days-retained 7
+</div></code></pre>
+<blockquote>
+<p><strong>Question</strong> : Quel est l'intérêt du soft-delete dans le cadre de ce TP ?</p>
+</blockquote>
+<h3 id="v%C3%A9rifications">Vérifications</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># Le Storage Account est bien créé ?</span>
+az storage account show \
+  --name <span class="hljs-variable">$STORAGE_ACCOUNT</span> \
+  --resource-group <span class="hljs-variable">$RESOURCE_GROUP</span> \
+  --query <span class="hljs-string">&quot;{name:name, location:location, publicAccess:allowBlobPublicAccess}&quot;</span> \
+  --output table
+
+<span class="hljs-comment"># Le conteneur existe et est privé ?</span>
+az storage container show \
+  --name <span class="hljs-variable">$CONTAINER_NAME</span> \
+  --account-name <span class="hljs-variable">$STORAGE_ACCOUNT</span> \
+  --account-key <span class="hljs-variable">$STORAGE_KEY</span> \
+  --query <span class="hljs-string">&quot;{name:name, publicAccess:properties.publicAccess}&quot;</span> \
+  --output table
+</div></code></pre>
+<p>Vous devez voir <code>publicAccess</code> à <code>null</code> (= privé) et <code>allowBlobPublicAccess</code> à <code>false</code>.</p>
+<hr>
+<h2 id="partie-1--configuration-du-projet-appsettingsjson">Partie 1 — Configuration du projet (appsettings.json)</h2>
+<h3 id="exercice-11--compl%C3%A9ter-appsettingsjson">Exercice 1.1 — Compléter appsettings.json</h3>
+<p>Ouvrez le fichier <code>appsettings.json</code> et collez la <strong>Connection String</strong> récupérée à l'exercice 0.6 :</p>
+<pre class="hljs"><code><div><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;Logging&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;LogLevel&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;Default&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Information&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Microsoft.AspNetCore&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Warning&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;AllowedHosts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;*&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;AzureBlobStorage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ConnectionString&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;____________À_COMPLÉTER____________&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ContainerName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;images&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SasTokenDurationMinutes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">30</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span>
+</div></code></pre>
+<blockquote>
+<p><strong>Question</strong> : À quoi sert le paramètre <code>SasTokenDurationMinutes</code> ? Que se passe-t-il si on met une valeur de <code>1</code> ?</p>
+</blockquote>
+<hr>
+<h2 id="partie-2--impl%C3%A9menter-listimagesasync">Partie 2 — Implémenter ListImagesAsync</h2>
+<h3 id="contexte-1">Contexte</h3>
+<p>La méthode <code>ListImagesAsync</code> doit parcourir tous les blobs du conteneur et retourner une liste d'objets <code>BlobImageInfo</code> contenant les métadonnées de chaque image <strong>ainsi qu'une URL sécurisée (SAS Token)</strong>.</p>
+<h3 id="code-de-d%C3%A9part">Code de départ</h3>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> <span class="hljs-keyword">async</span> Task&lt;List&lt;BlobImageInfo&gt;&gt; ListImagesAsync()
+{
+
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+}
+</div></code></pre>
+<h3 id="exercice-21--impl%C3%A9menter-la-m%C3%A9thode">Exercice 2.1 — Implémenter la méthode</h3>
+<p>Complétez la méthode <code>ListImagesAsync</code> en suivant ces étapes :</p>
+<ol>
+<li>Créer une liste vide de <code>BlobImageInfo</code></li>
+<li>Parcourir les blobs du conteneur avec <code>_containerClient.GetBlobsAsync(BlobTraits.Metadata)</code></li>
+<li>Pour chaque blob :
+<ul>
+<li>Récupérer un <code>BlobClient</code> via <code>_containerClient.GetBlobClient(blob.Name)</code></li>
+<li>Générer une URL signée en appelant la méthode <code>GenerateSasUri(blobClient)</code> (déjà implémentée dans le service)</li>
+<li>Créer un objet <code>BlobImageInfo</code> avec les propriétés suivantes :</li>
+</ul>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Propriété</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name</code></td>
+<td><code>blob.Name</code></td>
+</tr>
+<tr>
+<td><code>Uri</code></td>
+<td>L'URL SAS générée</td>
+</tr>
+<tr>
+<td><code>ContentType</code></td>
+<td><code>blob.Properties.ContentType</code></td>
+</tr>
+<tr>
+<td><code>Size</code></td>
+<td><code>blob.Properties.ContentLength</code></td>
+</tr>
+<tr>
+<td><code>LastModified</code></td>
+<td><code>blob.Properties.LastModified</code></td>
+</tr>
+<tr>
+<td><code>SasExpiration</code></td>
+<td>La date d'expiration retournée par <code>GenerateSasUri</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="4">
+<li>Ajouter l'objet à la liste</li>
+<li>Retourner la liste triée par date de modification décroissante</li>
+</ol>
+<h3 id="indices">Indices</h3>
+<ul>
+<li>La méthode <code>GenerateSasUri</code> retourne un <strong>tuple</strong> <code>(string Uri, DateTimeOffset Expiration)</code>. Pour récupérer les deux valeurs :</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-keyword">var</span> (sasUri, expiration) = GenerateSasUri(blobClient);
+</div></code></pre>
+<ul>
+<li>Pour parcourir un <code>AsyncPageable</code>, utilisez <code>await foreach</code> :</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-keyword">await</span> <span class="hljs-keyword">foreach</span> (<span class="hljs-keyword">var</span> blob <span class="hljs-keyword">in</span> _containerClient.GetBlobsAsync(...))
+{
+    <span class="hljs-comment">// ...</span>
+}
+</div></code></pre>
+<ul>
+<li>Pour trier par date décroissante :</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-keyword">return</span> maListe.OrderByDescending(i =&gt; i.LastModified).ToList();
+</div></code></pre>
+<blockquote>
+<p><strong>Question</strong> : Pourquoi génère-t-on un SAS Token pour chaque image au lieu de retourner l'URL publique du blob ?</p>
+</blockquote>
+<hr>
+<h2 id="partie-3--impl%C3%A9menter-deleteimageasync">Partie 3 — Implémenter DeleteImageAsync</h2>
+<h3 id="contexte-2">Contexte</h3>
+<p>La méthode <code>DeleteImageAsync</code> doit supprimer un blob par son nom et retourner un résultat indiquant le succès ou l'échec de l'opération.</p>
+<h3 id="code-de-d%C3%A9part-1">Code de départ</h3>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> <span class="hljs-keyword">async</span> Task&lt;(<span class="hljs-built_in">bool</span> Success, <span class="hljs-built_in">string</span> Message)&gt; DeleteImageAsync(<span class="hljs-built_in">string</span> blobName)
+{
+    
+        <span class="hljs-keyword">return</span> (<span class="hljs-literal">false</span>, <span class="hljs-string">&quot;rien : rien&quot;</span>);
+    
+}
+</div></code></pre>
+<h3 id="exercice-31--impl%C3%A9menter-la-m%C3%A9thode">Exercice 3.1 — Implémenter la méthode</h3>
+<p>Complétez la méthode <code>DeleteImageAsync</code> en suivant ces étapes :</p>
+<ol>
+<li>Encapsuler tout le code dans un bloc <code>try / catch</code></li>
+<li>Dans le <code>try</code> :
+<ul>
+<li>Récupérer un <code>BlobClient</code> via <code>_containerClient.GetBlobClient(blobName)</code></li>
+<li>Appeler <code>DeleteIfExistsAsync(DeleteSnapshotsOption.IncludeSnapshots)</code> sur le client</li>
+<li>Vérifier <code>response.Value</code> : si <code>true</code>, le blob a été supprimé → retourner <code>(true, &quot;Image supprimée avec succès.&quot;)</code></li>
+<li>Si <code>false</code>, le blob n'existait pas → retourner <code>(false, &quot;Image introuvable.&quot;)</code></li>
+</ul>
+</li>
+<li>Dans le <code>catch(Exception ex)</code> :
+<ul>
+<li>Logger l'erreur avec <code>_logger.LogError(...)</code></li>
+<li>Retourner <code>(false, $&quot;Erreur : {ex.Message}&quot;)</code></li>
+</ul>
+</li>
+</ol>
+<h3 id="indices-1">Indices</h3>
+<ul>
+<li><code>DeleteIfExistsAsync</code> retourne un <code>Response&lt;bool&gt;</code>. La propriété <code>.Value</code> indique si le blob existait et a été supprimé :</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-keyword">var</span> response = <span class="hljs-keyword">await</span> blobClient.DeleteIfExistsAsync(DeleteSnapshotsOption.IncludeSnapshots);
+<span class="hljs-keyword">if</span> (response.Value)
+{
+    <span class="hljs-comment">// Le blob a été supprimé</span>
+}
+</div></code></pre>
+<ul>
+<li><code>DeleteSnapshotsOption.IncludeSnapshots</code> supprime aussi les éventuels snapshots du blob</li>
+</ul>
+<blockquote>
+<p><strong>Question</strong> : Quelle est la différence entre <code>DeleteAsync</code> et <code>DeleteIfExistsAsync</code> ? Laquelle est préférable ici et pourquoi ?</p>
+</blockquote>
+<hr>
+<h2 id="partie-4--v%C3%A9rification">Partie 4 — Vérification</h2>
+<h3 id="41--lancer-lapplication">4.1 — Lancer l'application</h3>
+<pre class="hljs"><code><div>dotnet run
+</div></code></pre>
+<h3 id="42--tester-le-workflow-complet">4.2 — Tester le workflow complet</h3>
+<ol>
+<li><strong>Uploader</strong> une ou plusieurs images via l'interface</li>
+<li><strong>Vérifier</strong> que la galerie affiche les images avec le badge d'expiration SAS</li>
+<li><strong>Cliquer</strong> sur &quot;Voir&quot; pour ouvrir l'image via son URL SAS</li>
+<li><strong>Supprimer</strong> une image et vérifier qu'elle disparaît de la galerie</li>
+<li><strong>Attendre</strong> l'expiration du SAS Token (ou mettre <code>SasTokenDurationMinutes</code> à <code>1</code>) puis cliquer sur &quot;Voir&quot; → vous devez obtenir une erreur</li>
+</ol>
+<h3 id="43--v%C3%A9rifier-avec-azure-cli">4.3 — Vérifier avec Azure CLI</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># Lister les blobs dans le conteneur</span>
+az storage blob list \
+  --container-name images \
+  --account-name <span class="hljs-variable">$STORAGE_ACCOUNT</span> \
+  --account-key <span class="hljs-variable">$STORAGE_KEY</span> \
+  --output table
+
+<span class="hljs-comment"># Vérifier qu&#x27;un blob supprimé n&#x27;apparaît plus (relancer après suppression)</span>
+az storage blob list \
+  --container-name images \
+  --account-name <span class="hljs-variable">$STORAGE_ACCOUNT</span> \
+  --account-key <span class="hljs-variable">$STORAGE_KEY</span> \
+  --output table
+</div></code></pre>
+<hr>
+<h2 id="bonus">Bonus</h2>
+<h3 id="bonus-1--ajouter-des-logs">Bonus 1 — Ajouter des logs</h3>
+<p>Ajoutez des logs <code>_logger.LogInformation(...)</code> dans vos deux méthodes pour tracer :</p>
+<ul>
+<li>Le nombre d'images listées</li>
+<li>Le nom du blob supprimé</li>
+</ul>
+<h3 id="bonus-2--dur%C3%A9e-sas-configurable">Bonus 2 — Durée SAS configurable</h3>
+<p>Modifiez la valeur <code>SasTokenDurationMinutes</code> dans <code>appsettings.json</code> à <code>5</code> puis à <code>60</code>. Observez l'impact sur les badges d'expiration dans la galerie.</p>
+<h3 id="bonus-3--gestion-derreurs-avanc%C3%A9e">Bonus 3 — Gestion d'erreurs avancée</h3>
+<p>Que se passe-t-il si <code>blobName</code> contient des caractères spéciaux ou est vide ? Ajoutez une validation en début de <code>DeleteImageAsync</code> pour gérer ces cas.</p>
+<hr>
+<h2 id="nettoyage">Nettoyage</h2>
+<p>À la fin du TP, supprimez toutes les ressources Azure pour éviter des coûts :</p>
+<pre class="hljs"><code><div>az group delete --name <span class="hljs-variable">$RESOURCE_GROUP</span> --<span class="hljs-built_in">yes</span> --no-wait
+</div></code></pre>
+<blockquote>
+<p><strong>Note</strong> : <code>--no-wait</code> lance la suppression en arrière-plan. La suppression complète peut prendre quelques minutes.</p>
+</blockquote>
+<hr>
+<h2 id="rappel--mod%C3%A8le-blobimageinfo">Rappel — Modèle BlobImageInfo</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">BlobImageInfo</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Name { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Uri { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ContentType { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">long</span> Size { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> DateTimeOffset? LastModified { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> DateTimeOffset? SasExpiration { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-comment">// ...</span>
+}
+</div></code></pre>
+<h2 id="rappel--signature-de-generatesasuri-d%C3%A9j%C3%A0-impl%C3%A9ment%C3%A9e">Rappel — Signature de GenerateSasUri (déjà implémentée)</h2>
+<pre class="hljs"><code><div><span class="hljs-keyword">private</span> (<span class="hljs-built_in">string</span> Uri, DateTimeOffset Expiration) GenerateSasUri(BlobClient blobClient)
+</div></code></pre>
+<p>Cette méthode est <strong>déjà disponible</strong> dans le service. Elle retourne un tuple contenant l'URL signée et la date d'expiration.</p>
+
+</body>
+</html>

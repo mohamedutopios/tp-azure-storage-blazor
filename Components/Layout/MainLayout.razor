@@ -1,0 +1,23 @@
+@inherits LayoutComponentBase
+
+<div class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-dark shadow-sm" style="background: linear-gradient(135deg, #1a237e, #0d47a1);">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <i class="bi bi-shield-lock me-2"></i>
+                <span>Blazor Blob Images</span>
+                <span class="badge bg-success ms-2 small">SAS Sécurisé</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="container flex-grow-1 py-4">
+        @Body
+    </main>
+
+    <footer class="bg-light text-center py-3 border-top">
+        <small class="text-muted">
+            <i class="bi bi-lock me-1"></i>Azure Blob Storage + SAS Tokens + Blazor .NET 8
+        </small>
+    </footer>
+</div>
